@@ -1,4 +1,4 @@
-import { useGame } from '../game/store';
+import { useGame, nodeOf } from '../game/store';
 import { STAFF, UPGRADES, EQUIPMENT_TIERS, staffCost, upgradeCost } from '../game/data';
 import { fmtMoney } from './format';
 
@@ -11,7 +11,7 @@ export function UpgradesPanel() {
   const buyUpgrade = useGame((s) => s.buyUpgrade);
   const buyEquipment = useGame((s) => s.buyEquipment);
 
-  const ownedCities = new Set(shops.map((sh) => sh.cityId));
+  const ownedCities = new Set(shops.map((sh) => nodeOf(sh).cityId));
   const maxStaffLevel = level >= 40 ? 3 : level >= 25 ? 2 : level >= 10 ? 1 : 1;
 
   return (

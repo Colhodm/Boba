@@ -18,15 +18,18 @@ function CustomerCard({ c, active, crafting }: { c: Customer; active: boolean; c
     <div className={`customer ${crafting ? 'crafting' : ''} ${c.vip ? 'vip' : ''}`}>
       <div className="customer-head">
         <span className="customer-emoji">{c.emoji}</span>
-        <span className="customer-name">{c.name}{c.vip ? ' 👑 VIP' : ''}{c.order.picky ? ' 🔍 picky' : ''}{c.photogenic ? ' 📸' : ''}</span>
+        <span className="customer-name">{c.name}{c.vip ? ' 👑 VIP' : ''}{c.order.picky ? ' 🔍 picky' : ''}{c.photogenic ? ' 📸' : ''}{c.order.offMenu ? ' 🚫 off-menu' : ''}</span>
       </div>
       <div className="customer-order">{orderText(c)}</div>
+      {c.catering > 0 && (
+        <div className="customer-order">🏢 {c.catering >= 8 ? 'Catering' : 'Family'} order: {c.cateringDone}/{c.catering} drinks · full batch pays 1.5x</div>
+      )}
       <div className="patience-bar">
         <div className={`patience-fill ${pct < 30 ? 'low' : ''}`} style={{ width: `${pct}%` }} />
       </div>
       {active && !crafting && (
         <button className="btn small" onClick={() => startCraft(c.id)} disabled={!canStart}>
-          {canStart ? 'Make drink' : 'Out of stock!'}
+          {canStart ? (c.catering > 0 ? `Make drink ${c.cateringDone + 1}/${c.catering}` : 'Make drink') : 'Out of stock — order a delivery!'}
         </button>
       )}
       {crafting && <div className="crafting-tag">🧋 making…</div>}

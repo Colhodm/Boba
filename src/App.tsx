@@ -6,9 +6,11 @@ import { UpgradesPanel } from './ui/UpgradesPanel';
 import { SuppliesPanel } from './ui/SuppliesPanel';
 import { MapPanel } from './ui/MapPanel';
 import { FranchisePanel } from './ui/FranchisePanel';
+import { MenuPanel } from './ui/MenuPanel';
+import { FinancePanel, OusterModal } from './ui/FinancePanel';
 import { OfflineModal } from './ui/OfflineModal';
 
-export type Tab = 'shop' | 'upgrades' | 'supplies' | 'map' | 'franchise';
+export type Tab = 'shop' | 'menu' | 'upgrades' | 'supplies' | 'map' | 'finance' | 'franchise';
 
 export default function App() {
   const tick = useGame((s) => s.tick);
@@ -41,7 +43,8 @@ export default function App() {
     };
   }, [save]);
 
-  const mapUnlocked = level >= 15 || useGame.getState().unlockedCities.length > 1;
+  const mapUnlocked = level >= 5 || useGame.getState().unlockedNodes.length > 1;
+  const financeUnlocked = level >= 5;
   const franchiseUnlocked = prestigeCount > 0 || bp > 0 || level >= 35;
 
   return (
@@ -49,10 +52,14 @@ export default function App() {
       <HUD />
       <div className="tab-bar">
         <button className={tab === 'shop' ? 'tab active' : 'tab'} onClick={() => setTab('shop')}>🧋 Shop</button>
+        <button className={tab === 'menu' ? 'tab active' : 'tab'} onClick={() => setTab('menu')}>📋 Menu</button>
         <button className={tab === 'upgrades' ? 'tab active' : 'tab'} onClick={() => setTab('upgrades')}>⬆️ Upgrades</button>
         <button className={tab === 'supplies' ? 'tab active' : 'tab'} onClick={() => setTab('supplies')}>📦 Supplies</button>
-        <button className={tab === 'map' ? 'tab active' : 'tab'} onClick={() => setTab('map')} disabled={!mapUnlocked} title={mapUnlocked ? '' : 'Unlocks at level 15'}>
+        <button className={tab === 'map' ? 'tab active' : 'tab'} onClick={() => setTab('map')} disabled={!mapUnlocked} title={mapUnlocked ? '' : 'Unlocks at level 5'}>
           🗺️ Map{!mapUnlocked && ' 🔒'}
+        </button>
+        <button className={tab === 'finance' ? 'tab active' : 'tab'} onClick={() => setTab('finance')} disabled={!financeUnlocked} title={financeUnlocked ? '' : 'Unlocks at level 5'}>
+          🏦 Finance{!financeUnlocked && ' 🔒'}
         </button>
         <button className={tab === 'franchise' ? 'tab active' : 'tab'} onClick={() => setTab('franchise')} disabled={!franchiseUnlocked} title={franchiseUnlocked ? '' : 'Unlocks near prestige (level 35+)'}>
           🏆 Franchise{!franchiseUnlocked && ' 🔒'}
@@ -60,12 +67,15 @@ export default function App() {
       </div>
       <div className="tab-content">
         {tab === 'shop' && <ShopView />}
+        {tab === 'menu' && <MenuPanel />}
         {tab === 'upgrades' && <UpgradesPanel />}
         {tab === 'supplies' && <SuppliesPanel />}
         {tab === 'map' && <MapPanel />}
+        {tab === 'finance' && <FinancePanel />}
         {tab === 'franchise' && <FranchisePanel />}
       </div>
       <OfflineModal />
+      <OusterModal />
     </div>
   );
 }

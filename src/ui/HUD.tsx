@@ -1,4 +1,4 @@
-import { useGame, shopRating, cityOf } from '../game/store';
+import { useGame, shopRating, nodeOf } from '../game/store';
 import { xpToNextLevel } from '../game/data';
 import { fmtMoney, stars } from './format';
 
@@ -13,7 +13,8 @@ export function HUD() {
   const active = shops.find((sh) => sh.id === activeShopId)!;
   const need = xpToNextLevel(level);
   const rating = shopRating(active);
-  const city = cityOf(active);
+  const node = nodeOf(active);
+  const founderPct = useGame((s) => s.equity.founderPct);
 
   return (
     <div className="hud">
@@ -21,7 +22,8 @@ export function HUD() {
         <span className="hud-cash">💵 {fmtMoney(cash)}</span>
         <span title="Pearls (premium)">💎 {pearls}</span>
         {bp > 0 && <span title="Boba Points">🧋 {bp} BP</span>}
-        <span className="hud-shop">{city.emoji} {city.name} · {active.name} <span className="hud-stars">{stars(rating)}</span></span>
+        <span className="hud-shop">{node.emoji} {node.name} · {active.name} <span className="hud-stars">{stars(rating)}</span></span>
+        {founderPct < 100 && <span title="Founder equity">💼 {founderPct.toFixed(0)}%</span>}
       </div>
       <div className="hud-row">
         <span>Lv {level}</span>
