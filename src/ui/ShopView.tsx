@@ -219,7 +219,7 @@ export function ShopView() {
   const drinksServed = useGame((s) => s.drinksServed);
   const shop = useGame((s) => s.shops.find((sh) => sh.id === s.activeShopId)!);
   const cleanStation = useGame((s) => s.cleanStation);
-  const idleShops = useGame((s) => s.shops.filter((sh) => sh.id !== s.activeShopId));
+  const idleShopCount = useGame((s) => s.shops.length) - 1;
 
   return (
     <div className="shop-view">
@@ -245,7 +245,7 @@ export function ShopView() {
       <div className="stats-row">
         <span>🧋 Served: {drinksServed}</span>
         <span>😡 Walk-aways: {walkAways}</span>
-        {idleShops.length > 0 && <span>🏪 {idleShops.length} other shop(s) earning idle income</span>}
+        {idleShopCount > 0 && <span>🏪 {idleShopCount} other shop(s) earning idle income</span>}
       </div>
       <div className="log">
         {log.map((line, i) => <div key={i} className="log-line">{line}</div>)}
